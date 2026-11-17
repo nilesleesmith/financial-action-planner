@@ -84,3 +84,18 @@ https://financial-action-planner.onrender.com/
 ## Financial Information Notice
 
 Financial Action Planner is intended to provide educational financial planning and decision support. It is not a substitute for qualified financial, legal, tax, investment, bankruptcy, or other professional advice. The application is not intended to guarantee any financial outcome.
+
+## Free Financial Hardship Resources (United States)
+
+If you or your family are having trouble covering essential expenses, the following services and resources may help you find support:
+
+- **[211](https://211.org/)** — Call 211 or visit the website for free, confidential referrals to local food, housing, utility, health care, and other assistance programs.
+- **[USAGov Financial Hardship Resources](https://www.usa.gov/financial-hardship)** — Find government information about food assistance, unemployment benefits, housing support, and help with utility bills.
+- **[Feeding America](https://www.feedingamerica.org/find-your-local-foodbank)** — Search for nearby food banks, food pantries, and meal programs that provide free food.
+- **[HUD Housing Counseling](https://www.hud.gov/hud-partners/single-family-about-housing-counseling)** — Find housing counselors for foreclosure, eviction, or homelessness concerns. These types of counseling are free; other services may have fees.
+- **[Consumer Financial Protection Bureau (CFPB)](https://www.consumerfinance.gov/consumer-tools/)** — Access free information and tools for managing debt, dealing with debt collectors, understanding credit, and navigating financial challenges.
+- **[Legal Services Corporation](https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help)** — Locate organizations that provide free civil legal assistance to eligible people, including help with housing, debt, and public benefits issues.
+- **[Medical Bill Assistance](https://www.consumerfinance.gov/ask-cfpb/is-there-financial-help-for-my-medical-bills-en-2124/)** — Learn how to ask hospitals and health care providers about financial assistance or charity care that may reduce or eliminate eligible medical bills.
+- **[IRS Free Tax Preparation (VITA/TCE)](https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers)** — Find free basic tax preparation services for qualifying taxpayers.
+
+Services, eligibility rules, and availability vary by location and circumstance. These links are informational resources, not endorsements or guarantees of assistance. Ask about any fees before agreeing to paid services.
