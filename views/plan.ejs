@@ -1,0 +1,81 @@
+<%- include('partials/head') %>
+<h1>Your Financial Assessment</h1>
+<div id="plan-message" aria-live="polite"></div>
+<div id="assessment" hidden>
+  <section class="panel">
+    <h2>Current Focus</h2>
+    <p class="focus-name" id="focus-name"></p>
+    <p id="focus-description"></p>
+  </section>
+
+  <section class="panel panel-attention" id="concerns-section" hidden>
+    <h2>Something may need attention soon</h2>
+    <ul id="concerns"></ul>
+    <p>The <a href="/resources">Explore Financial Resources</a> page lists organizations that may be able to help.</p>
+  </section>
+
+  <section class="panel">
+    <h2>What your assessment shows</h2>
+    <ul id="findings"></ul>
+  </section>
+
+  <section class="panel">
+    <h2>Your key financial numbers</h2>
+    <p class="hint">Monthly amounts are converted from the schedules you entered. Estimated amounts are marked.</p>
+    <table class="numbers">
+      <caption class="visually-hidden">Your key financial numbers</caption>
+      <tbody id="numbers"></tbody>
+    </table>
+    <details class="disclosure">
+      <summary>How these numbers are calculated</summary>
+      <ul>
+        <li>Money left over each month is your income minus your essential expenses and required debt payments. Past-due and one-time amounts are not included.</li>
+        <li>Money left over is not automatically safe to spend. Before suggesting an amount, the planner checks lower-income or higher-cost months and upcoming essential expenses.</li>
+        <li>The starter cushion is $500, or the unfunded cost of an upcoming essential expense if that is larger.</li>
+        <li>A full emergency reserve is three to six months of essential expenses and required payments. It is a long-term reference, not a requirement before paying down debt.</li>
+        <li>Weekly amounts use 52 weeks a year, and every-two-weeks amounts use 26 pay periods a year.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="panel" id="strategy-section" hidden>
+    <h2>Debt repayment strategies</h2>
+    <p>Comparing strategies does not change your plan. Choose the one you would like to use.</p>
+    <div id="strategies"></div>
+  </section>
+
+  <section class="panel panel-primary">
+    <h2>Where we recommend starting</h2>
+    <h3 id="recommendation-title"></h3>
+    <p id="recommendation-summary"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Your goal</h2>
+    <p id="goal"></p>
+  </section>
+
+  <section class="panel" id="confirm-section" hidden>
+    <h2>Information to Confirm</h2>
+    <p>Adding these would make your assessment more complete:</p>
+    <ul id="to-confirm"></ul>
+    <p><a href="/profile">Update my Financial Profile</a></p>
+  </section>
+
+  <section class="panel" id="decision-section">
+    <h2>Your decision</h2>
+    <div id="current-plan"></div>
+    <form id="accept-form" class="form" novalidate>
+      <fieldset>
+        <legend>Steps to add as Action Items</legend>
+        <div id="proposed-actions" class="options"></div>
+      </fieldset>
+      <p>Accepting makes this your Active Plan. You can review and change it at any time.</p>
+      <div class="button-row">
+        <button type="submit" class="button" id="accept-button">Accept This Plan</button>
+        <a class="button button-secondary" href="/dashboard" id="keep-link">Not Now</a>
+      </div>
+    </form>
+  </section>
+</div>
+<%- include('partials/foot', { script: 'plan' }) %>

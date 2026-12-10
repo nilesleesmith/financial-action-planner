@@ -1,0 +1,17 @@
+<%- include('partials/head') %>
+<h1>Explore Financial Resources</h1>
+<p class="lead">These organizations offer free information or help. Links open their official websites. Financial Action Planner is not affiliated with them and cannot confirm whether you qualify for a program.</p>
+
+<% for (const group of resourceGroups) { %>
+<h2><%= group.title %></h2>
+<ul class="resource-list">
+  <% for (const resource of group.resources) { %>
+  <li>
+    <a href="<%= resource.url %>" rel="noopener noreferrer"><%= resource.name %></a>
+    <p><%= resource.description %></p>
+  </li>
+  <% } %>
+</ul>
+<% } %>
+<p class="hint">Resource information was last reviewed in <%= resourcesReviewed %>. Program details can change; check each website for current information.</p>
+<%- include('partials/foot') %>

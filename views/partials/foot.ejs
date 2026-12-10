@@ -1,0 +1,13 @@
+  </main>
+  <footer class="site-footer">
+    <p>Financial Action Planner provides educational financial planning and decision support. It is not legal, tax, investment, bankruptcy, or other professional advice.</p>
+    <ul class="footer-links">
+      <li><a href="/how-it-works">How It Works</a></li>
+      <li><a href="/privacy">Privacy and Advice Boundaries</a></li>
+      <li><a href="/resources">Explore Financial Resources</a></li>
+    </ul>
+  </footer>
+  <% if (user) { %><script type="module" src="/js/page.js"></script><% } %>
+  <% if (typeof script !== 'undefined') { %><script type="module" src="/js/<%= script %>.js"></script><% } %>
+</body>
+</html>

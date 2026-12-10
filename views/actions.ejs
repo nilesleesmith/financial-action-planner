@@ -1,0 +1,42 @@
+<%- include('partials/head') %>
+<h1>Your Action Items</h1>
+<p>Action Items are the steps you have chosen to take. They are stored with your account. Avoid putting account numbers or other sensitive details in them.</p>
+<div id="actions-message" aria-live="polite"></div>
+
+<div class="filter-row" role="group" aria-label="Show Action Items">
+  <button type="button" class="button-link" data-filter="active" aria-pressed="true">Active</button>
+  <button type="button" class="button-link" data-filter="completed" aria-pressed="false">Completed</button>
+  <button type="button" class="button-link" data-filter="deferred" aria-pressed="false">Deferred</button>
+  <button type="button" class="button-link" data-filter="all" aria-pressed="false">All</button>
+</div>
+<ul class="action-list" id="action-list"></ul>
+
+<section class="panel">
+  <h2>Add an Action Item</h2>
+  <form id="add-form" class="form" novalidate>
+    <div class="field">
+      <label for="add-title">What do you want to do?</label>
+      <input id="add-title" name="title" type="text" maxlength="140" required>
+    </div>
+    <div class="field">
+      <label for="add-category">Category</label>
+      <select id="add-category" name="category">
+        <option value="essential">Essential needs</option>
+        <option value="debt">Debt</option>
+        <option value="savings">Savings</option>
+        <option value="information">Gathering information</option>
+        <option value="planning" selected>Planning</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="add-due">Due date (optional)</label>
+      <input id="add-due" name="dueDate" type="date">
+    </div>
+    <div class="field">
+      <label for="add-notes">Notes (optional)</label>
+      <textarea id="add-notes" name="notes" maxlength="1000" rows="3"></textarea>
+    </div>
+    <button type="submit" class="button">Add Action Item</button>
+  </form>
+</section>
+<%- include('partials/foot', { script: 'actions' }) %>

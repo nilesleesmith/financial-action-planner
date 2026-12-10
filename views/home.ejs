@@ -1,0 +1,28 @@
+<%- include('partials/head') %>
+<section class="hero">
+  <h1>Understand your finances and take the next right step</h1>
+  <p class="lead">Financial Action Planner helps you see what is happening with your money, protect essential needs like housing, utilities, and food, and follow a plan you choose.</p>
+  <div class="button-row">
+    <a class="button" href="<%= user ? '/assessment' : '/register' %>">Start My Assessment</a>
+    <a class="button button-secondary" href="/resources">Explore Financial Resources</a>
+  </div>
+  <p class="hint">Not ready to start? The resources page lists trusted places to get help with bills, housing, food, and debt.</p>
+</section>
+
+<section aria-labelledby="how-heading">
+  <h2 id="how-heading">How it works</h2>
+  <ol class="steps">
+    <li><strong>Assess.</strong> Answer eight short questions, then add details about your income, expenses, bills, debts, and savings. "I'm not sure" is always an acceptable answer.</li>
+    <li><strong>Prioritize.</strong> See what needs attention first, starting with essential needs.</li>
+    <li><strong>Explain.</strong> Every recommendation shows the information it used and what it cannot yet tell.</li>
+    <li><strong>Act.</strong> Choose whether to accept a plan. Nothing changes your plan without your decision.</li>
+    <li><strong>Track and reassess.</strong> Update your progress and review your plan when your situation changes.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="privacy-heading">
+  <h2 id="privacy-heading">Your information</h2>
+  <p>Your financial details are encrypted in this browser with a passphrase only you know. Your account uses a username, not your name or email. Your Action Items and progress are stored with your account so you can track them. <a href="/privacy">Read how your information is handled</a>.</p>
+  <p>We do not sell your personal or financial data.</p>
+</section>
+<%- include('partials/foot') %>

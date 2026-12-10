@@ -1,14 +1,23 @@
 {
   "name": "financial-action-planner",
   "version": "1.0.0",
-  "private": true,
-  "description": "Financial Action Planner demo application",
+  "description": "Financial decision support that helps people understand their circumstances, protect essential needs, and act on a plan they choose.",
+  "type": "module",
   "main": "server.js",
+  "private": true,
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test",
+    "check-database": "node scripts/check-database.js"
+  },
+  "engines": {
+    "node": ">=20.12"
   },
   "dependencies": {
+    "connect-mongo": "^5.1.0",
     "ejs": "^3.1.10",
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "express-session": "^1.18.1",
+    "mongodb": "^6.10.0"
   }
 }

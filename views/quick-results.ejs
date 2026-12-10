@@ -1,0 +1,35 @@
+<%- include('partials/head') %>
+<div class="narrow">
+  <h1>Your Quick Assessment Results</h1>
+  <div id="results-message" aria-live="polite"></div>
+  <div id="results" hidden>
+    <p class="hint">This is an early result based only on your answers. It is not a diagnosis or a plan. Your Financial Profile will make it more accurate.</p>
+    <section class="panel">
+      <h2>Current Focus</h2>
+      <p class="focus-name" id="focus-name"></p>
+      <p id="focus-description"></p>
+    </section>
+    <section class="panel" id="concerns-section" hidden>
+      <h2>Something may need attention soon</h2>
+      <ul id="concerns"></ul>
+      <p>The <a href="/resources">Explore Financial Resources</a> page lists organizations that may be able to help.</p>
+    </section>
+    <section class="panel">
+      <h2>Why this result?</h2>
+      <ul id="reasons"></ul>
+    </section>
+    <section class="panel">
+      <h2>Your goal</h2>
+      <p id="goal"></p>
+    </section>
+    <section class="panel">
+      <h2>What we still need to understand</h2>
+      <p>The next step is your Financial Profile: your income, essential expenses, important bills, debts, and savings. Estimates are fine, and you can save and come back.</p>
+    </section>
+    <div class="button-row">
+      <a class="button" href="/profile">Continue to My Financial Profile</a>
+      <a class="button button-secondary" href="/assessment">Review My Answers</a>
+    </div>
+  </div>
+</div>
+<%- include('partials/foot', { script: 'quick-results' }) %>

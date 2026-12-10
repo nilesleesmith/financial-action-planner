@@ -1,0 +1,20 @@
+<%- include('partials/head') %>
+<div class="narrow">
+  <h1>Sign In</h1>
+  <% if (error) { %><div class="notice notice-error" role="alert"><%= error %></div><% } %>
+  <form method="post" action="/account/sign-in" class="form" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="next" value="<%= next %>">
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" required value="<%= username %>">
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+    </div>
+    <button type="submit" class="button">Sign In</button>
+  </form>
+  <p>New to Financial Action Planner? <a href="/register">Create an account</a>.</p>
+</div>
+<%- include('partials/foot') %>

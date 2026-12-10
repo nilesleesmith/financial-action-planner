@@ -1,0 +1,48 @@
+<%- include('partials/head') %>
+<div class="narrow">
+  <h1>Backup and Restore</h1>
+  <div id="backup-message" aria-live="polite"></div>
+
+  <section class="panel">
+    <h2>Create a backup</h2>
+    <p>A backup file contains your encrypted financial details, your plan, and your Action Items. Only your recovery secret can open it, so it is safe to store on another device or a USB drive. Keep it somewhere you will not lose it.</p>
+    <button type="button" class="button" id="export-button">Download Backup</button>
+  </section>
+
+  <section class="panel">
+    <h2>Restore from a backup</h2>
+    <div id="restore-unavailable" hidden>
+      <p>Financial information already exists on this device for this account. A backup can only be restored into an empty account, so nothing is overwritten.</p>
+      <p>To restore, create a new account and restore there, or delete the information on this device from <a href="/settings">Settings</a> first.</p>
+    </div>
+    <form id="open-form" class="form" novalidate hidden>
+      <div class="field">
+        <label for="backup-file">Backup file</label>
+        <input id="backup-file" type="file" accept=".json,application/json" required>
+      </div>
+      <div class="field">
+        <label for="backup-secret">Recovery secret</label>
+        <input id="backup-secret" type="text" autocomplete="off" spellcheck="false" required>
+      </div>
+      <button type="submit" class="button">Check Backup</button>
+    </form>
+    <form id="restore-form" class="form" novalidate hidden>
+      <h3>Backup details</h3>
+      <ul id="backup-details"></ul>
+      <div class="field">
+        <label for="restore-passphrase">New passphrase for this device</label>
+        <p class="hint" id="restore-hint">At least 12 characters. Your recovery secret stays the same.</p>
+        <input id="restore-passphrase" type="password" autocomplete="new-password" required minlength="12" aria-describedby="restore-hint">
+      </div>
+      <div class="field">
+        <label for="restore-confirm">Confirm new passphrase</label>
+        <input id="restore-confirm" type="password" autocomplete="new-password" required minlength="12">
+      </div>
+      <div class="button-row">
+        <button type="submit" class="button">Restore This Backup</button>
+        <button type="button" class="button button-secondary" id="cancel-restore">Cancel</button>
+      </div>
+    </form>
+  </section>
+</div>
+<%- include('partials/foot', { script: 'backup' }) %>

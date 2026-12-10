@@ -1,0 +1,39 @@
+<%- include('partials/head') %>
+<h1>How It Works</h1>
+<p class="lead">Financial Action Planner guides you through six stages: Assess, Prioritize, Explain, Act, Track, and Reassess.</p>
+
+<h2>1. Assess</h2>
+<p>The Quick Assessment asks eight primary questions about your situation, your debts and savings, and your goals. Some answers lead to a short follow-up question. Then your Financial Profile collects the details: income, essential expenses, important bills, debts, savings, and your preferences.</p>
+<p>You do not need every number. Estimates are welcome, and "I'm not sure" is a valid answer. The planner never treats an unknown amount as zero.</p>
+
+<h2>2. Prioritize</h2>
+<p>The planner first checks whether anything could seriously affect your housing, utilities, food, health, or income. If so, protecting those needs comes first. Otherwise it looks at whether your income covers your essential costs and required payments, whether you have a small cushion for surprises, and whether money is reliably left over.</p>
+<p>The result is one Current Focus:</p>
+<dl class="definition-list">
+  <dt>Protecting Essentials</dt><dd>Something may need attention soon to protect an essential need.</dd>
+  <dt>Building Stability</dt><dd>Income does not currently cover essential costs and required payments.</dd>
+  <dt>Creating Breathing Room</dt><dd>Essentials are covered, but there is little room for surprises.</dd>
+  <dt>Reducing Debt</dt><dd>Money is reliably left over and can go toward paying down debt faster.</dd>
+</dl>
+
+<h2>3. Explain</h2>
+<p>Each result shows the numbers it used, what is estimated, and what is still unknown. Money left over each month is not automatically safe to spend; upcoming needs and changing income are taken into account first.</p>
+
+<h2>4. Act</h2>
+<p>You decide whether to accept a recommended plan. When you accept, you can turn its steps into Action Items. A recommendation is never your plan until you accept it.</p>
+
+<h2>5. Track</h2>
+<p>Mark Action Items as active, completed, or deferred, and add notes about your progress.</p>
+
+<h2>6. Reassess</h2>
+<p>When your situation changes, update your Financial Profile. If the planner would now recommend something different, it shows you the difference. Your current plan stays in place unless you choose the new one.</p>
+
+<h2>Debt repayment strategies</h2>
+<ul>
+  <li><strong>Highest-interest-first / Debt avalanche:</strong> pay extra on the debt with the highest interest rate. This usually costs the least in interest.</li>
+  <li><strong>Smallest-balance-first / Debt snowball:</strong> pay extra on the smallest balance first, so debts are paid off sooner.</li>
+  <li><strong>Hybrid APR + balance strategy:</strong> rank debts by interest rate and by balance, then combine the two rankings.</li>
+  <li><strong>Urgency-first / Consequence-first:</strong> when a missed payment could cause a serious consequence, that debt comes first.</li>
+</ul>
+<p><a class="button" href="<%= user ? '/assessment' : '/register' %>">Start My Assessment</a></p>
+<%- include('partials/foot') %>

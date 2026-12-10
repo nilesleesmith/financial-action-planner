@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="<%= csrfToken %>">
+  <meta name="description" content="Understand your finances, protect essential needs, and follow a plan you choose.">
+  <title><%= title === 'Financial Action Planner' ? title : `${title} | Financial Action Planner` %></title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-account="<%= user ? user.id : '' %>">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="<%= user ? '/dashboard' : '/' %>">Financial Action Planner</a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <% if (user) { %>
+            <li><a href="/dashboard">My Plan</a></li>
+            <li><a href="/plan">Assessment</a></li>
+            <li><a href="/actions">Action Items</a></li>
+            <li><a href="/profile">Financial Profile</a></li>
+            <li><a href="/resources">Resources</a></li>
+            <li><a href="/settings">Settings</a></li>
+          <% } else { %>
+            <li><a href="/how-it-works">How It Works</a></li>
+            <li><a href="/resources">Explore Financial Resources</a></li>
+            <li><a href="/privacy">Privacy</a></li>
+            <li><a href="/sign-in">Sign In</a></li>
+          <% } %>
+        </ul>
+      </nav>
+    </div>
+    <% if (user) { %>
+      <div class="status-bar">
+        <span>Signed in as <strong><%= user.username %></strong></span>
+        <span id="vault-status">Financial information: checking</span>
+        <button type="button" id="lock-button" class="button-link" hidden>Lock</button>
+        <form method="post" action="/account/sign-out" class="inline-form">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit" class="button-link">Sign out</button>
+        </form>
+      </div>
+    <% } %>
+  </header>
+  <main id="main" tabindex="-1">

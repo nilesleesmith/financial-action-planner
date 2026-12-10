@@ -1,32 +1,23 @@
-<%- include("partials/header", { pageTitle: pageTitle }) %>
-<section class="page-heading">
-  <p class="eyebrow">Step 1</p>
+<%- include('partials/head') %>
+<div class="narrow">
   <h1>Quick Assessment</h1>
-  <p class="intro">Choose the area you would most like to understand first. Your selection is used only to demonstrate the page interaction and is not saved or sent to the server.</p>
-</section>
-
-<form class="panel" id="assessment-form">
-  <fieldset>
-    <legend>What would you like help with first?</legend>
-    <label class="choice">
-      <input type="radio" name="priority" value="essentials" required>
-      Protecting essential needs
-    </label>
-    <label class="choice">
-      <input type="radio" name="priority" value="urgent">
-      Understanding an urgent obligation
-    </label>
-    <label class="choice">
-      <input type="radio" name="priority" value="debt">
-      Understanding debt repayment options
-    </label>
-    <label class="choice">
-      <input type="radio" name="priority" value="stability">
-      Improving overall financial stability
-    </label>
-  </fieldset>
-  <button type="submit">Continue</button>
-  <p id="assessment-status" class="status" role="status" aria-live="polite"></p>
-  <p class="notice">This demonstration does not calculate financial recommendations, save information, or submit financial details to the server.</p>
-</form>
-<%- include("partials/footer") %>
+  <p id="intro">We'll start with 8 primary questions. Some answers lead to a short follow-up. You do not need to have every answer right now. If you are not sure, choose "I'm not sure."</p>
+  <div id="assessment-message" aria-live="polite"></div>
+  <form id="question-form" class="form" novalidate>
+    <p class="progress" id="progress"></p>
+    <fieldset id="question-fieldset">
+      <legend id="question-text" tabindex="-1"></legend>
+      <p class="hint" id="question-hint"></p>
+      <div id="options" class="options"></div>
+    </fieldset>
+    <details class="disclosure" id="why-box">
+      <summary>Why we ask this</summary>
+      <p id="why-text"></p>
+    </details>
+    <div class="button-row">
+      <button type="button" class="button button-secondary" id="back-button">Back</button>
+      <button type="submit" class="button" id="next-button">Continue</button>
+    </div>
+  </form>
+</div>
+<%- include('partials/foot', { script: 'assessment' }) %>

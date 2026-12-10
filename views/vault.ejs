@@ -1,0 +1,66 @@
+<%- include('partials/head', { title }) %>
+<div class="narrow">
+  <h1>Your Protected Financial Information</h1>
+  <div id="vault-message" aria-live="polite"></div>
+
+  <section id="create-section" hidden>
+    <p>Your financial details are encrypted in this browser. Choose a passphrase to protect them. Only you will know it; we cannot reset it.</p>
+    <form id="create-form" class="form" novalidate>
+      <div class="field">
+        <label for="create-passphrase">Passphrase</label>
+        <p class="hint" id="create-hint">At least 12 characters. A few unrelated words work well.</p>
+        <input id="create-passphrase" type="password" autocomplete="new-password" required minlength="12" aria-describedby="create-hint">
+      </div>
+      <div class="field">
+        <label for="create-confirm">Confirm passphrase</label>
+        <input id="create-confirm" type="password" autocomplete="new-password" required minlength="12">
+      </div>
+      <button type="submit" class="button">Protect My Information</button>
+    </form>
+    <p class="hint">Have a backup file? <a href="/backup">Restore from a backup</a> instead.</p>
+  </section>
+
+  <section id="secret-section" hidden>
+    <h2>Save your recovery secret</h2>
+    <p>If you forget your passphrase, this recovery secret is the only way to unlock your information. You also need it to restore a backup. Write it down or store it in a password manager. It will not be shown again.</p>
+    <p class="secret" id="secret-text"></p>
+    <form id="secret-form" class="form" novalidate>
+      <div class="field">
+        <label for="secret-check">To confirm you saved it, type the last group of four characters</label>
+        <input id="secret-check" type="text" autocomplete="off" required maxlength="4" class="input-short">
+      </div>
+      <div class="field checkbox">
+        <input id="secret-saved" type="checkbox" required>
+        <label for="secret-saved">I have stored my recovery secret somewhere safe</label>
+      </div>
+      <button type="submit" class="button">Continue</button>
+    </form>
+  </section>
+
+  <section id="unlock-section" hidden>
+    <p>Enter your passphrase to unlock your financial information on this device.</p>
+    <form id="unlock-form" class="form" novalidate>
+      <div class="field">
+        <label for="unlock-passphrase">Passphrase</label>
+        <input id="unlock-passphrase" type="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="button">Unlock</button>
+    </form>
+    <details class="disclosure">
+      <summary>Forgot your passphrase?</summary>
+      <p>Use your recovery secret to unlock your information and choose a new passphrase.</p>
+      <form id="recover-form" class="form" novalidate>
+        <div class="field">
+          <label for="recover-secret">Recovery secret</label>
+          <input id="recover-secret" type="text" autocomplete="off" required spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="recover-passphrase">New passphrase</label>
+          <input id="recover-passphrase" type="password" autocomplete="new-password" required minlength="12">
+        </div>
+        <button type="submit" class="button button-secondary">Unlock and Set New Passphrase</button>
+      </form>
+    </details>
+  </section>
+</div>
+<%- include('partials/foot', { script: 'vault-page' }) %>

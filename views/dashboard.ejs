@@ -1,0 +1,41 @@
+<%- include('partials/head') %>
+<h1>Your Active Plan</h1>
+<div id="dashboard-message" aria-live="polite"></div>
+
+<section class="panel panel-attention" id="update-section" hidden>
+  <h2>Your situation has changed</h2>
+  <p id="update-text"></p>
+  <dl class="comparison">
+    <dt>Your Active Plan</dt><dd id="update-current"></dd>
+    <dt>New recommendation</dt><dd id="update-proposed"></dd>
+  </dl>
+  <div class="button-row">
+    <a class="button" href="/plan">Review the New Recommendation</a>
+    <button type="button" class="button button-secondary" id="keep-plan">Keep My Current Plan</button>
+  </div>
+</section>
+
+<section class="panel" id="getting-started" hidden>
+  <h2>Getting started</h2>
+  <ol class="checklist" id="start-steps"></ol>
+</section>
+
+<section class="panel panel-primary" id="plan-section" hidden>
+  <h2 id="plan-title"></h2>
+  <p id="plan-summary"></p>
+  <p class="hint" id="plan-meta"></p>
+  <h3>Plan steps</h3>
+  <ul id="plan-steps"></ul>
+</section>
+
+<section class="panel" id="next-actions-section" hidden>
+  <h2>Next Action Items</h2>
+  <ul class="item-list" id="next-actions"></ul>
+  <p><a href="/actions">See all Action Items</a></p>
+</section>
+
+<section class="panel" id="history-section" hidden>
+  <h2>Earlier plan versions</h2>
+  <ul id="history"></ul>
+</section>
+<%- include('partials/foot', { script: 'dashboard' }) %>

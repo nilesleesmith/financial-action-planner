@@ -1,0 +1,26 @@
+<%- include('partials/head') %>
+<div class="narrow">
+  <h1>Create Your Account</h1>
+  <p>Your account keeps your Action Items and progress. Choose a username that does not identify you; we do not ask for your name or email.</p>
+  <% if (error) { %><div class="notice notice-error" role="alert"><%= error %></div><% } %>
+  <form method="post" action="/account/register" class="form" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="field">
+      <label for="username">Username</label>
+      <p class="hint" id="username-hint">3 to 32 characters: letters, numbers, hyphens, or underscores.</p>
+      <input id="username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="32" value="<%= username %>" aria-describedby="username-hint">
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <p class="hint" id="password-hint">At least 12 characters. There is no email reset, so store it in a password manager.</p>
+      <input id="password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128" aria-describedby="password-hint">
+    </div>
+    <div class="field">
+      <label for="confirm">Confirm password</label>
+      <input id="confirm" name="confirm" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+    </div>
+    <button type="submit" class="button">Create Account</button>
+  </form>
+  <p>Already have an account? <a href="/sign-in">Sign in</a>.</p>
+</div>
+<%- include('partials/foot') %>

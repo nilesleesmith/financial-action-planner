@@ -1,0 +1,55 @@
+<%- include('partials/head') %>
+<div class="narrow">
+  <h1>Settings</h1>
+  <div id="settings-message" aria-live="polite"></div>
+
+  <section class="panel">
+    <h2>Backup and Restore</h2>
+    <p>Download an encrypted backup, or restore your information on a new device.</p>
+    <p><a class="button button-secondary" href="/backup">Go to Backup and Restore</a></p>
+  </section>
+
+  <section class="panel">
+    <h2>Change your passphrase</h2>
+    <form id="passphrase-form" class="form" novalidate>
+      <div class="field">
+        <label for="current-passphrase">Current passphrase</label>
+        <input id="current-passphrase" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="field">
+        <label for="new-passphrase">New passphrase</label>
+        <input id="new-passphrase" type="password" autocomplete="new-password" required minlength="12">
+      </div>
+      <div class="field">
+        <label for="confirm-passphrase">Confirm new passphrase</label>
+        <input id="confirm-passphrase" type="password" autocomplete="new-password" required minlength="12">
+      </div>
+      <button type="submit" class="button">Change Passphrase</button>
+    </form>
+  </section>
+
+  <section class="panel panel-danger">
+    <h2>Delete financial information from this device</h2>
+    <p>This permanently removes your encrypted financial details and plan from this browser. Your account and Action Items are not affected. Without a backup, this information cannot be recovered.</p>
+    <form id="delete-local-form" class="form" novalidate>
+      <div class="field">
+        <label for="delete-local-confirm">Type DELETE to confirm</label>
+        <input id="delete-local-confirm" type="text" autocomplete="off" required class="input-short">
+      </div>
+      <button type="submit" class="button button-danger">Delete From This Device</button>
+    </form>
+  </section>
+
+  <section class="panel panel-danger">
+    <h2>Delete your account</h2>
+    <p>This permanently deletes your account and all of its Action Items from our server, and removes your financial information from this browser.</p>
+    <form id="delete-account-form" class="form" novalidate>
+      <div class="field">
+        <label for="delete-account-password">Account password</label>
+        <input id="delete-account-password" type="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="button button-danger">Delete My Account</button>
+    </form>
+  </section>
+</div>
+<%- include('partials/foot', { script: 'settings' }) %>
